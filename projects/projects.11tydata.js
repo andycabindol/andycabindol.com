@@ -7,8 +7,21 @@ module.exports = {
   activeNav: 'work',
   eleventyComputed: {
     projectSlug: (data) => data.page.fileSlug,
-    permalink: (data) => isProjectVisible(data) ? `/projects/${data.page.fileSlug}/index.html` : false,
+    layout: (data) => (data.externalUrl ? false : data.layout),
+    permalink: (data) => {
+      if (data.externalUrl || data.permalink === false) return false;
+      if (!isProjectVisible(data)) return false;
+      return `/projects/${data.page.fileSlug}/index.html`;
+    },
     description: (data) => projectDescription(data),
-    seoUrl: (data) => `https://andycabindol.com/case-studies/${data.page.fileSlug}/`,
+    seoUrl: (data) => {
+      if (data.externalUrl) {
+        const path = String(data.externalUrl).startsWith('http')
+          ? data.externalUrl
+          : `https://andycabindol.com${data.externalUrl}`;
+        return path.endsWith('/') ? path : `${path}/`;
+      }
+      return `https://andycabindol.com/case-studies/${data.page.fileSlug}/`;
+    },
   },
 };

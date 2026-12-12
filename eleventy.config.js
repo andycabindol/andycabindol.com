@@ -67,6 +67,9 @@ module.exports = function eleventyConfig(eleventy) {
   eleventy.addPassthroughCopy('about.css');
   eleventy.addPassthroughCopy('about.js');
   eleventy.addPassthroughCopy({ about: 'about' });
+  eleventy.addPassthroughCopy('anchor.css');
+  eleventy.addPassthroughCopy('anchor.js');
+  // Do not passthrough ./anchor/ — it conflicts with permalink /anchor/index.html
   eleventy.addPassthroughCopy('script.js');
   eleventy.addPassthroughCopy('components');
   eleventy.addPassthroughCopy('logos');
@@ -134,19 +137,38 @@ module.exports = function eleventyConfig(eleventy) {
     );
   });
 
+  const sortProjects = (items, projectOrder) =>
+    items.sort((a, b) => {
+      const aIndex = projectSortIndex(a.fileSlug, projectOrder, a.data.order ?? 0);
+      const bIndex = projectSortIndex(b.fileSlug, projectOrder, b.data.order ?? 0);
+      if (aIndex !== bIndex) return aIndex - bIndex;
+      return a.fileSlug.localeCompare(b.fileSlug);
+    });
+
   eleventy.addCollection('projects', (collectionApi) => {
     const projectOrder = loadProjectOrder();
-    return collectionApi
-      .getFilteredByGlob('projects/*.md')
-      .filter((item) => !item.inputPath.includes('_template'))
-      .filter((item) => projectOrder.includes(item.fileSlug))
-      .filter((item) => isProjectVisible(item.data))
-      .sort((a, b) => {
-        const aIndex = projectSortIndex(a.fileSlug, projectOrder, a.data.order ?? 0);
-        const bIndex = projectSortIndex(b.fileSlug, projectOrder, b.data.order ?? 0);
-        if (aIndex !== bIndex) return aIndex - bIndex;
-        return a.fileSlug.localeCompare(b.fileSlug);
-      });
+    return sortProjects(
+      collectionApi
+        .getFilteredByGlob('projects/*.md')
+        .filter((item) => !item.inputPath.includes('_template'))
+        .filter((item) => projectOrder.includes(item.fileSlug))
+        .filter((item) => isProjectVisible(item.data)),
+      projectOrder,
+    );
+  });
+
+  // Case studies omit external landing pages (e.g. Anchor → /anchor/)
+  eleventy.addCollection('caseStudies', (collectionApi) => {
+    const projectOrder = loadProjectOrder();
+    return sortProjects(
+      collectionApi
+        .getFilteredByGlob('projects/*.md')
+        .filter((item) => !item.inputPath.includes('_template'))
+        .filter((item) => projectOrder.includes(item.fileSlug))
+        .filter((item) => isProjectVisible(item.data))
+        .filter((item) => !item.data.externalUrl),
+      projectOrder,
+    );
   });
 
   eleventy.addFilter('projectUrl', (slug) => {
@@ -183,14 +205,17 @@ module.exports = function eleventyConfig(eleventy) {
 
   eleventy.addFilter('neighborProject', (projects, slug, direction = 1) => {
     if (!projects?.length) return null;
-    const index = projects.findIndex((item) => item.fileSlug === slug);
+    const list = projects.filter((item) => !item.data?.externalUrl);
+    if (!list.length) return null;
+    const index = list.findIndex((item) => item.fileSlug === slug);
     const current = index >= 0 ? index : 0;
-    const nextIndex = (current + direction + projects.length) % projects.length;
-    return projects[nextIndex];
+    const nextIndex = (current + direction + list.length) % list.length;
+    return list[nextIndex];
   });
 
   eleventy.addFilter('projectIndex', (projects, slug) => {
-    const index = projects.findIndex((item) => item.fileSlug === slug);
+    const list = projects.filter((item) => !item.data?.externalUrl);
+    const index = list.findIndex((item) => item.fileSlug === slug);
     return index >= 0 ? index : 0;
   });
 

@@ -1,0 +1,958 @@
+---
+layout: layouts/anchor.njk
+permalink: /anchor/index.html
+title: Anchor
+pageTitle: Anchor — A better home for powerlifting programs
+description: Anchor gets athletes excited to train again. A better home for powerlifting programs.
+canonical: https://andycabindol.com/anchor/
+og:
+  url: https://andycabindol.com/anchor/
+  title: Anchor — A better home for powerlifting programs
+  description: Anchor gets athletes excited to train again.
+  image: https://andycabindol.com/preview.png
+---
+<main class="anchor">
+  <section class="anchor-hero" data-hero-reveal>
+    <div class="anchor-hero__copy">
+      <h1 class="anchor-hero__title">
+        <span class="anchor-hero__line">A better home <img class="anchor-hero__app-icon" src="/media/anchor/app-icon.png?v=2" alt="" width="48" height="48" draggable="false"> for</span>
+        <span class="anchor-hero__line">powerlifting programs</span>
+      </h1>
+      <p class="anchor-hero__sub">Anchor gets athletes excited to train again</p>
+      <div class="anchor-hero__actions">
+        <a class="anchor-btn" href="mailto:hello@andycabindol.com?subject=Anchor%20waitlist">Join waitlist</a>
+        <button type="button" class="anchor-link contact-button" data-email="hello@andycabindol.com">Contact</button>
+      </div>
+    </div>
+
+    <div class="anchor-ticker" data-hero-ticker>
+      <div class="anchor-ticker__stage">
+        <div class="anchor-ticker__viewport">
+          <ul class="anchor-ticker__track" data-ticker-track>
+            {# Drop mp4s into media/anchor as hero-01.mp4 … hero-12.mp4 #}
+            {% set heroClips = ['01','02','03','04','05','06','07','08','09','10','11','12'] %}
+            {% for n in heroClips %}
+            <li class="anchor-ticker__slide" data-ticker-slide>
+              <div class="anchor-ticker__media">
+                <img
+                  class="anchor-ticker__poster"
+                  src="/media/anchor/hero-{{ n }}.jpg?v=1"
+                  alt=""
+                  width="540"
+                  height="960"
+                  decoding="async"
+                  fetchpriority="high"
+                  draggable="false"
+                >
+                <video
+                  class="anchor-ticker__video"
+                  data-ticker-video
+                  src="/media/anchor/hero-{{ n }}.mp4?v=6"
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                ></video>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="anchor-ticker__device" aria-hidden="true">
+          <img
+            class="anchor-ticker__frame"
+            src="/media/anchor/phone-frame.png"
+            alt=""
+            width="2610"
+            height="5310"
+            draggable="false"
+          >
+
+          <div class="anchor-phone-meta" data-ticker-meta aria-live="polite">
+            <div class="anchor-phone-meta__row">
+              <span class="anchor-phone-meta__label">Week</span>
+              <span class="anchor-phone-meta__slot">
+                <span class="anchor-phone-meta__reel" data-week-reel>
+                  <span data-week-curr>1</span>
+                </span>
+              </span>
+            </div>
+            <div class="anchor-phone-meta__row">
+              <span class="anchor-phone-meta__label">Day</span>
+              <span class="anchor-phone-meta__slot">
+                <span class="anchor-phone-meta__reel" data-day-reel>
+                  <span data-day-curr>1</span>
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <nav class="anchor-phone-nav">
+            <div class="anchor-phone-nav__bar">
+              <div class="anchor-phone-nav__item is-active">
+                <span class="anchor-phone-nav__icon anchor-phone-nav__icon--workout" aria-hidden="true"></span>
+                <span class="anchor-phone-nav__label">Workout</span>
+              </div>
+              <div class="anchor-phone-nav__item">
+                <span class="anchor-phone-nav__icon anchor-phone-nav__icon--load" aria-hidden="true"></span>
+                <span class="anchor-phone-nav__label">Load</span>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="anchor-section anchor-features" id="features">
+    <header class="anchor-section__header">
+      <h2 class="anchor-section__title">Athletes get more<br>than a spreadsheet</h2>
+      <p class="anchor-section__sub">Coaches keep the tools they already use</p>
+    </header>
+
+    <div class="anchor-bento">
+      <article class="anchor-card anchor-card--storage" data-storage-magnet>
+        <div class="anchor-card__copy">
+          <h3 class="anchor-card__title">Never run out<br>of storage</h3>
+          <p class="anchor-card__sub">Attach videos for coaches to review</p>
+        </div>
+        <div class="anchor-card__visual" data-card-ui="storage">
+          <div class="anchor-storage">
+            <div class="anchor-st anchor-st--magnet">
+              <div class="anchor-st__set" data-storage-set>
+                <div class="anchor-st__heading">
+                  <p class="anchor-st__set-title" data-storage-title>Bench press</p>
+                  <div class="anchor-st__status">
+                    <p class="anchor-st__set-meta" data-storage-meta>3 × 185 lb</p>
+                    <p class="anchor-st__sent" data-storage-sent>
+                      <span class="anchor-st__sent-check" aria-hidden="true">✓</span>
+                      <span class="anchor-st__sent-text">Sent to coach</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="anchor-st__slots">
+                  <div class="anchor-st__slot"><img alt=""></div>
+                  <div class="anchor-st__slot"><img alt=""></div>
+                  <div class="anchor-st__slot"><img alt=""></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="anchor-storage__drag" data-storage-drag aria-hidden="true"></div>
+      </article>
+
+      <article class="anchor-card anchor-card--load">
+        <h3 class="anchor-card__title">Convert to&nbsp;KG<br>automatically</h3>
+        <div class="anchor-card__visual" data-card-ui="load">
+          <div class="anchor-load" data-load-bar>
+            <p class="anchor-load__weight">
+              <span data-load-lb>44</span>&nbsp;lb
+              <span class="anchor-load__dot" aria-hidden="true">·</span>
+              <span data-load-kg>20</span>&nbsp;kg
+            </p>
+            <div class="anchor-load__barbell" aria-hidden="true">
+              <div class="anchor-load__shaft"></div>
+              <div class="anchor-load__sleeve">
+                <div class="anchor-load__collar"></div>
+                <div class="anchor-load__sleeve-bar"></div>
+                <div class="anchor-load__plates anchor-load__plates--right" data-load-plates-right></div>
+              </div>
+            </div>
+            <div class="anchor-load__controls">
+              <div class="anchor-load__pill" role="group" aria-label="Adjust weight">
+                <button type="button" class="anchor-load__btn" data-load-minus aria-label="Decrease weight">−</button>
+                <button type="button" class="anchor-load__btn" data-load-plus aria-label="Increase weight">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="anchor-card anchor-card--focus">
+        <h3 class="anchor-card__title">Block<br>distracting&nbsp;apps</h3>
+        <div class="anchor-card__visual" data-card-ui="focus">
+          <div class="anchor-focus" data-focus-apps aria-label="Blocked apps around Anchor">
+            <button type="button" class="anchor-focus__app is-blocked" data-app="instagram" aria-label="Instagram blocked">
+              <img src="/media/anchor/apps/instagram.png" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-blocked" data-app="x" aria-label="X blocked">
+              <img src="/media/anchor/apps/x.png" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-blocked" data-app="hinge" aria-label="Hinge blocked">
+              <img src="/media/anchor/apps/hinge.png" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-blocked" data-app="bumble" aria-label="Bumble blocked">
+              <img src="/media/anchor/apps/bumble.png" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-anchor" aria-label="Anchor">
+              <img src="/media/anchor/app-icon.png?v=2" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-blocked" data-app="tinder" aria-label="Tinder blocked">
+              <img src="/media/anchor/apps/tinder.png" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-blocked" data-app="tiktok" aria-label="TikTok blocked">
+              <img src="/media/anchor/apps/tiktok.png" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-blocked" data-app="youtube" aria-label="YouTube blocked">
+              <img src="/media/anchor/apps/youtube.png" alt="" width="42" height="42" draggable="false">
+            </button>
+            <button type="button" class="anchor-focus__app is-blocked" data-app="reddit" aria-label="Reddit blocked">
+              <img src="/media/anchor/apps/reddit.png" alt="" width="42" height="42" draggable="false">
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="anchor-card anchor-card--reminders">
+        <div class="anchor-card__visual" data-card-ui="reminders">
+          <div class="anchor-notify">
+            <div class="anchor-notify__stack" data-notify-stack></div>
+          </div>
+        </div>
+        <h3 class="anchor-card__title">Lock in<br>reminders</h3>
+      </article>
+
+      <article class="anchor-card anchor-card--stories">
+        <h3 class="anchor-card__title">Share stories</h3>
+        <div class="anchor-card__visual" data-card-ui="stories">
+          <div class="anchor-stories" data-stories>
+            <article class="anchor-stories__card" aria-hidden="true">
+              <div class="anchor-stories__media">
+                <video
+                  data-stories-video
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                  poster="/media/anchor/hero-04.jpg?v=1"
+                  src="/media/anchor/hero-04.mp4?v=6"
+                ></video>
+              </div>
+              <div class="anchor-stories__stickers" data-stories-stickers></div>
+            </article>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="anchor-section anchor-sync" id="how-it-works">
+    <header class="anchor-section__header">
+      <h2 class="anchor-section__title">Training data<br>automatically syncs</h2>
+      <p class="anchor-section__sub">Coaches and athletes stay up to date</p>
+    </header>
+    <div class="anchor-sync__stage" data-sync aria-hidden="true">
+      <svg class="anchor-sync__wire is-to-sheet" data-sync-wire aria-hidden="true">
+        <path class="anchor-sync__wire-cable" data-sync-wire-base fill="none"/>
+        <path class="anchor-sync__wire-motion anchor-sync__wire-motion--a" data-sync-wire-motion fill="none"/>
+        <path class="anchor-sync__wire-motion anchor-sync__wire-motion--b" data-sync-wire-motion fill="none"/>
+        <path class="anchor-sync__wire-motion anchor-sync__wire-motion--c" data-sync-wire-motion fill="none"/>
+        <path class="anchor-sync__wire-motion anchor-sync__wire-motion--d" data-sync-wire-motion fill="none"/>
+        <circle class="anchor-sync__wire-node" data-sync-wire-node="a" r="3.5"/>
+        <circle class="anchor-sync__wire-node" data-sync-wire-node="b" r="3.5"/>
+      </svg>
+      <div class="anchor-sync__panels">
+        <div class="anchor-sync__panel anchor-sync__panel--athlete">
+          <div class="anchor-sync__phone" data-sync-phone-wrap>
+            <div class="anchor-sync__phone-cursor" data-sync-phone-cursor aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M5.65376 12.3673H5.46026L5.31717 12.4976L0.500002 16.8829L0.500002 1.19841L11.7841 12.3673H5.65376Z"
+                  fill="currentColor"
+                  stroke="#fff"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="anchor-sync__phone-cursor-tag">Athlete</span>
+            </div>
+            <div class="anchor-sync__phone-fade">
+              <div class="anchor-sync__phone-body">
+                <div class="anchor-sync__phone-screen" data-sync-phone>
+                  <div class="anchor-sync__phone-flash" data-sync-phone-flash aria-hidden="true"></div>
+                  <div class="anchor-sync__phone-viewport" data-sync-phone-viewport>
+                    <div class="anchor-sync__phone-days" data-sync-phone-days>
+                      <div class="anchor-sync__phone-day" data-sync-phone-day="mon">
+                        <p class="anchor-sync__phone-day-label">Monday</p>
+                        <div class="anchor-sync__phone-scroll">
+                          <h3 class="anchor-sync__ex-title">Pause DB Bench</h3>
+                          <article class="anchor-sync__ex is-active">
+                            <div class="anchor-sync__set" data-sync-set="mon-0">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 8 reps</strong> <span>RPE 6</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-04.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">110</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="mon-1">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 6 reps</strong> <span>RPE 7</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-02.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">115</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="mon-2">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 5 reps</strong> <span>RPE 8</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-06.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">120</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+
+                      <div class="anchor-sync__phone-day is-awaiting" data-sync-phone-day="tue">
+                        <p class="anchor-sync__phone-day-label">Tuesday</p>
+                        <div class="anchor-sync__phone-scroll">
+                          <h3 class="anchor-sync__ex-title">Front Squat</h3>
+                          <article class="anchor-sync__ex is-active">
+                            <div class="anchor-sync__set" data-sync-set="tue-0">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 5 reps</strong> <span>RPE 7</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-01.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">140</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="tue-1">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 4 reps</strong> <span>RPE 8</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-03.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">145</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="tue-2">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 3 reps</strong> <span>RPE 9</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-05.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">150</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+
+                      <div class="anchor-sync__phone-day is-awaiting" data-sync-phone-day="thu">
+                        <p class="anchor-sync__phone-day-label">Thursday</p>
+                        <div class="anchor-sync__phone-scroll">
+                          <h3 class="anchor-sync__ex-title">Deadlift</h3>
+                          <article class="anchor-sync__ex is-active">
+                            <div class="anchor-sync__set" data-sync-set="thu-0">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 3 reps</strong> <span>RPE 7</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-02.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">315</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="thu-1">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 2 reps</strong> <span>RPE 8</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-04.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">325</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="thu-2">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 1 reps</strong> <span>RPE 9</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-06.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">335</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+
+                      <div class="anchor-sync__phone-day is-awaiting" data-sync-phone-day="sat">
+                        <p class="anchor-sync__phone-day-label">Saturday</p>
+                        <div class="anchor-sync__phone-scroll">
+                          <h3 class="anchor-sync__ex-title">Competition Bench</h3>
+                          <article class="anchor-sync__ex is-active">
+                            <div class="anchor-sync__set" data-sync-set="sat-0">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 4 reps</strong> <span>RPE 7</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-07.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">185</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="sat-1">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 3 reps</strong> <span>RPE 8</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-08.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">195</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="sat-2">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 2 reps</strong> <span>RPE 9</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-09.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">205</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+
+                      <div class="anchor-sync__phone-day is-awaiting" data-sync-phone-day="mon2">
+                        <p class="anchor-sync__phone-day-label">Monday</p>
+                        <div class="anchor-sync__phone-scroll">
+                          <h3 class="anchor-sync__ex-title">Pause DB Bench</h3>
+                          <article class="anchor-sync__ex is-active">
+                            <div class="anchor-sync__set" data-sync-set="mon2-0">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 8 reps</strong> <span>RPE 6</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-04.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">110</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="mon2-1">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 6 reps</strong> <span>RPE 7</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-02.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">115</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                            <div class="anchor-sync__set" data-sync-set="mon2-2">
+                              <div class="anchor-sync__set-head">
+                                <p class="anchor-sync__set-meta"><strong>1 × 5 reps</strong> <span>RPE 8</span></p>
+                                <span class="anchor-sync__thumb" data-sync-thumb aria-hidden="true">
+                                  <img src="/media/anchor/hero-06.jpg" alt="" width="40" height="40" draggable="false">
+                                  <span class="anchor-sync__thumb-play"></span>
+                                </span>
+                              </div>
+                              <div class="anchor-sync__set-row">
+                                <div class="anchor-sync__input" data-sync-input>
+                                  <span class="anchor-sync__input-clock" aria-hidden="true"></span>
+                                  <span class="anchor-sync__input-ghost">120</span>
+                                  <span class="anchor-sync__input-value" data-sync-typed></span>
+                                  <span class="anchor-sync__caret" data-sync-caret></span>
+                                </div>
+                                <span class="anchor-sync__rpe" data-sync-rpe>RPE <span class="anchor-sync__rpe-slot"><span class="anchor-sync__rpe-reel" data-sync-rpe-reel><span>—</span></span></span></span>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <img
+                  class="anchor-sync__phone-frame"
+                  src="/media/anchor/iphone-sync.png"
+                  alt=""
+                  width="2610"
+                  height="5310"
+                  draggable="false"
+                >
+              </div>
+            </div>
+          </div>
+          <p class="anchor-sync__label">
+            <img class="anchor-sync__label-icon" src="/media/anchor/app-icon.png?v=2" alt="" width="22" height="22" draggable="false">
+            Athlete’s view
+          </p>
+        </div>
+
+        <div class="anchor-sync__panel anchor-sync__panel--coach">
+          <div class="anchor-sync__sheet" data-sync-sheet>
+            <div class="anchor-sync__sheet-cursor" data-sync-sheet-cursor aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M5.65376 12.3673H5.46026L5.31717 12.4976L0.500002 16.8829L0.500002 1.19841L11.7841 12.3673H5.65376Z"
+                  fill="currentColor"
+                  stroke="#fff"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="anchor-sync__sheet-cursor-tag">Coach</span>
+            </div>
+            <div class="anchor-sync__sheet-frame">
+              <div class="anchor-sync__sheet-daylabels-viewport">
+                <div class="anchor-sync__sheet-daylabels" data-sync-daylabels>
+                  <div class="anchor-sync__dayboard-label" data-sync-daylabel="mon">Monday</div>
+                  <div class="anchor-sync__dayboard-label" data-sync-daylabel="tue">Tuesday</div>
+                  <div class="anchor-sync__dayboard-label" data-sync-daylabel="thu">Thursday</div>
+                  <div class="anchor-sync__dayboard-label" data-sync-daylabel="sat">Saturday</div>
+                  <div class="anchor-sync__dayboard-label" data-sync-daylabel="mon2">Monday</div>
+                </div>
+              </div>
+
+              <div class="anchor-sync__sheet-body">
+              <div class="anchor-sync__sheet-gutter" aria-hidden="true">
+                <div class="anchor-sync__sheet-gutter-head"></div>
+                <div class="anchor-sync__sheet-nums">
+                  <div class="anchor-sync__sheet-num" data-sync-num="0">1</div>
+                  <div class="anchor-sync__sheet-num" data-sync-num="1">2</div>
+                  <div class="anchor-sync__sheet-num" data-sync-num="2">3</div>
+                </div>
+              </div>
+
+              <div class="anchor-sync__sheet-main">
+                <div class="anchor-sync__sheet-headers" aria-hidden="false">
+                  <div class="anchor-sync__sheet-head">Exercise</div>
+                  <div class="anchor-sync__sheet-head">Sets×Reps</div>
+                  <div class="anchor-sync__sheet-head">RPE</div>
+                  <div class="anchor-sync__sheet-head">Load</div>
+                  <div class="anchor-sync__sheet-head">Video</div>
+                </div>
+
+                <div class="anchor-sync__sheet-viewport" data-sync-viewport>
+                  <div class="anchor-sync__days" data-sync-days>
+                    <section class="anchor-sync__dayboard" data-sync-day="mon">
+                      <table class="anchor-sync__table anchor-sync__table--program">
+                        <tbody>
+                          <tr data-sync-row="mon-0">
+                            <td class="anchor-sync__td-ex" rowspan="3"><span class="anchor-sync__cell-fill" data-sync-fill="ex"></span></td>
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="mon-1">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="mon-2">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </section>
+
+                    <section class="anchor-sync__dayboard" data-sync-day="tue">
+                      <table class="anchor-sync__table anchor-sync__table--program">
+                        <tbody>
+                          <tr data-sync-row="tue-0">
+                            <td class="anchor-sync__td-ex" rowspan="3"><span class="anchor-sync__cell-fill" data-sync-fill="ex"></span></td>
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="tue-1">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="tue-2">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </section>
+
+                    <section class="anchor-sync__dayboard" data-sync-day="thu">
+                      <table class="anchor-sync__table anchor-sync__table--program">
+                        <tbody>
+                          <tr data-sync-row="thu-0">
+                            <td class="anchor-sync__td-ex" rowspan="3"><span class="anchor-sync__cell-fill" data-sync-fill="ex"></span></td>
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="thu-1">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="thu-2">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </section>
+
+                    <section class="anchor-sync__dayboard" data-sync-day="sat">
+                      <table class="anchor-sync__table anchor-sync__table--program">
+                        <tbody>
+                          <tr data-sync-row="sat-0">
+                            <td class="anchor-sync__td-ex" rowspan="3"><span class="anchor-sync__cell-fill" data-sync-fill="ex"></span></td>
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="sat-1">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="sat-2">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </section>
+
+                    <section class="anchor-sync__dayboard" data-sync-day="mon2">
+                      <table class="anchor-sync__table anchor-sync__table--program">
+                        <tbody>
+                          <tr data-sync-row="mon2-0">
+                            <td class="anchor-sync__td-ex" rowspan="3"><span class="anchor-sync__cell-fill" data-sync-fill="ex"></span></td>
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="mon2-1">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                          <tr data-sync-row="mon2-2">
+                            <td class="anchor-sync__td-sets"><span class="anchor-sync__cell-fill" data-sync-fill="sets"></span></td>
+                            <td class="anchor-sync__td-rpe"><span class="anchor-sync__cell-fill" data-sync-fill="rpe"></span></td>
+                            <td class="anchor-sync__td-load"><span class="anchor-sync__load" data-sync-load>—</span></td>
+                            <td class="anchor-sync__td-video"><span class="anchor-sync__video" data-sync-video>▶ Watch</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+          <p class="anchor-sync__label">
+            <img class="anchor-sync__label-icon anchor-sync__label-icon--sheets" src="/media/anchor/apps/sheets.png" alt="" width="30" height="22" draggable="false">
+            Coach’s view
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="anchor-section anchor-cta" id="waitlist" data-cta-marquees>
+    {% set heroClips = ['01','02','03','04','05','06','07','08','09','10','11','12'] %}
+    {% set heroClipsRev = ['12','11','10','09','08','07','06','05','04','03','02','01'] %}
+    <div class="anchor-cta__shell">
+      <div class="anchor-cta__rail-clip" aria-hidden="true">
+        <div class="anchor-cta__rail anchor-cta__rail--left" aria-hidden="true" data-cta-arc="ccw">
+          {% for n in heroClips %}
+          <div class="anchor-cta__clip">
+            <img
+              class="anchor-cta__poster"
+              src="/media/anchor/hero-{{ n }}.jpg?v=1"
+              alt=""
+              width="540"
+              height="960"
+              decoding="async"
+              loading="lazy"
+              draggable="false"
+            >
+            <video
+              class="anchor-cta__video"
+              data-cta-video
+              src="/media/anchor/hero-{{ n }}.mp4?v=6"
+              muted
+              playsinline
+              loop
+              preload="metadata"
+            ></video>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="anchor-cta__rail anchor-cta__rail--right" aria-hidden="true" data-cta-arc="cw">
+          {% for n in heroClipsRev %}
+          <div class="anchor-cta__clip">
+            <img
+              class="anchor-cta__poster"
+              src="/media/anchor/hero-{{ n }}.jpg?v=1"
+              alt=""
+              width="540"
+              height="960"
+              decoding="async"
+              loading="lazy"
+              draggable="false"
+            >
+            <video
+              class="anchor-cta__video"
+              data-cta-video
+              src="/media/anchor/hero-{{ n }}.mp4?v=6"
+              muted
+              playsinline
+              loop
+              preload="metadata"
+            ></video>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="anchor-cta__main">
+
+        <div class="anchor-cta__core">
+          <h2 class="anchor-section__title">Give your athletes the best<br>programming experience</h2>
+          <p class="anchor-section__sub">Enter your name to connect Anchor to your programs</p>
+
+          <form class="anchor-waitlist" data-waitlist novalidate>
+            <div class="anchor-waitlist__stage">
+              <div class="anchor-waitlist__step is-active" data-waitlist-step="name">
+                <label class="anchor-waitlist__sr" for="waitlist-name">First name</label>
+                <div class="anchor-waitlist__row">
+                  <div class="anchor-waitlist__field">
+                    <input
+                      class="anchor-waitlist__input"
+                      id="waitlist-name"
+                      name="firstName"
+                      type="text"
+                      placeholder="First name"
+                      autocomplete="given-name"
+                      spellcheck="false"
+                      required
+                      data-waitlist-input="name"
+                    >
+                    <span class="anchor-waitlist__line" aria-hidden="true"></span>
+                  </div>
+                  <button
+                    class="anchor-waitlist__action anchor-waitlist__action--icon"
+                    type="submit"
+                    data-waitlist-next
+                    aria-label="Continue"
+                  >
+                    <svg class="anchor-waitlist__arrow-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <path d="M3.5 9h11M9.5 4.5 14 9l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="anchor-waitlist__step" data-waitlist-step="email" hidden>
+                <label class="anchor-waitlist__sr" for="waitlist-email">Email</label>
+                <div class="anchor-waitlist__row">
+                  <div class="anchor-waitlist__field">
+                    <input
+                      class="anchor-waitlist__input"
+                      id="waitlist-email"
+                      name="email"
+                      type="email"
+                      placeholder="Email"
+                      autocomplete="email"
+                      spellcheck="false"
+                      required
+                      data-waitlist-input="email"
+                    >
+                    <span class="anchor-waitlist__line" aria-hidden="true"></span>
+                  </div>
+                  <button
+                    class="anchor-waitlist__action anchor-waitlist__action--label"
+                    type="submit"
+                    data-waitlist-join
+                  >
+                    Join waitlist
+                  </button>
+                </div>
+              </div>
+
+              <div class="anchor-waitlist__done" data-waitlist-done hidden>
+                <span class="anchor-waitlist__check" aria-hidden="true"></span>
+                <p class="anchor-waitlist__done-text" data-waitlist-done-text>You're on the list.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="anchor-cta__mark" aria-hidden="true">
+        <img
+          class="anchor-cta__mark-img"
+          src="/media/anchor/mark-blue.svg?v=7"
+          alt=""
+          width="313"
+          height="302"
+          decoding="async"
+          draggable="false"
+        >
+      </div>
+
+      <footer class="anchor-cta__footer">
+        <nav class="anchor-cta__footer-nav" aria-label="Footer">
+          <a href="/anchor/">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <button type="button" class="contact-button" data-email="hello@andycabindol.com">Contact</button>
+        </nav>
+        <a class="anchor-cta__footer-btn" href="#waitlist" data-waitlist-focus>Join waitlist</a>
+      </footer>
+    </div>
+
+  </section>
+</main>
+

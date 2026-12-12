@@ -464,13 +464,30 @@
   window.bootFooterPhysics = bootFooterPhysics;
 
   function boot() {
-    const start = () => bootFooterPhysics();
+    const startWhenVisible = () => {
+      const stage = document.querySelector('[data-footer-physics]');
+      if (!stage) {
+        bootFooterPhysics();
+        return;
+      }
+      // Don't burn CPU on Matter.js until the footer is near the viewport.
+      if (!('IntersectionObserver' in window)) {
+        bootFooterPhysics();
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        bootFooterPhysics();
+      }, { rootMargin: '200px 0px' });
+      io.observe(stage);
+    };
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', start, { once: true });
+      document.addEventListener('DOMContentLoaded', startWhenVisible, { once: true });
     } else {
-      start();
+      startWhenVisible();
     }
-    window.addEventListener('load', () => bootFooterPhysics(), { once: true });
   }
 
   boot();

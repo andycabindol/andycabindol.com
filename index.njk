@@ -83,18 +83,52 @@ jsonLd:
   <section id="work" class="portfolio">
     <div class="portfolio-grid">
       {% for project in collections.projects %}
-      <article class="project-item" data-project-slug="{{ project.fileSlug }}">
-        <a class="project-link" href="/?project={{ project.fileSlug }}" data-lightbox="project" aria-label="{{ project.data.title }}">
+      {% set isExternal = project.data.externalUrl %}
+      {% set isAnchorThumb = project.fileSlug == 'anchor' %}
+      <article class="project-item{% if isAnchorThumb %} project-item--anchor-thumb{% endif %}" data-project-slug="{{ project.fileSlug }}">
+        <a
+          class="project-link"
+          href="{% if isExternal %}{{ project.data.externalUrl }}{% else %}/?project={{ project.fileSlug }}{% endif %}"
+          {% if isExternal %}data-external{% else %}data-lightbox="project"{% endif %}
+          aria-label="{{ project.data.title }}"
+        >
+          {% if isAnchorThumb %}
+          <div class="project-media project-media--fit-cover project-media--anchor-thumb" data-anchor-thumb>
+            <img class="anchor-thumb__bg" src="/media/anchor/thumb-sky.png" alt="" decoding="async" data-skeleton-skip>
+            <div class="anchor-thumb__phone" data-anchor-phone>
+              <div class="anchor-thumb__screen">
+                <video
+                  class="anchor-thumb__video"
+                  src="/media/anchor/anchor-screen.mp4"
+                  muted
+                  autoplay
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  disablepictureinpicture
+                  preload="metadata"
+                  aria-hidden="true"
+                  data-skeleton-skip
+                  data-anchor-thumb-video
+                ></video>
+                <div class="anchor-thumb__fade" aria-hidden="true" data-anchor-thumb-fade></div>
+              </div>
+              <img class="anchor-thumb__frame" src="/media/anchor/thumb-phone-frame.png" alt="" width="2610" height="5310" draggable="false" data-skeleton-skip>
+            </div>
+          </div>
+          {% else %}
           <div class="project-media {{ project.data.cardLayout | cardLayoutClass }}{% if project.data.thumbFit == 'cover' %} project-media--fit-cover{% endif %}">
             <div class="project-placeholder" aria-hidden="true"></div>
             {% set thumb = project.data.thumbnail or project.data.cover %}
             {% if thumb %}
             {% if thumb | isVideoSrc and project.data.thumbFit == 'cover' %}
-            <video class="project-media__fill" src="{{ thumb }}" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true" data-skeleton-skip></video>
+            <video class="project-media__fill" src="{{ thumb }}" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="{{ 'metadata' if loop.index0 < 2 else 'none' }}" aria-hidden="true" data-skeleton-skip></video>
+            {% elif project.data.thumbFit == 'cover' %}
+            <img class="project-media__fill" src="{{ thumb }}" alt="" loading="{{ 'eager' if loop.index0 < 2 else 'lazy' }}" decoding="async"{% if loop.index0 < 2 %} fetchpriority="high"{% endif %} data-skeleton-skip>
             {% else %}
             <div class="project-media__overlay">
               {% if thumb | isVideoSrc %}
-              <video class="project-media__overlay-media" src="{{ thumb }}" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
+              <video class="project-media__overlay-media" src="{{ thumb }}" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="{{ 'metadata' if loop.index0 < 2 else 'none' }}" aria-hidden="true"></video>
               {% else %}
               <img class="project-media__overlay-media" src="{{ thumb }}" alt="" loading="lazy" decoding="async">
               {% endif %}
@@ -102,6 +136,7 @@ jsonLd:
             {% endif %}
             {% endif %}
           </div>
+          {% endif %}
           <div class="project-meta">
             <h2 class="project-title">{{ project.data.title }}</h2>
             {% if project.data.summary %}
@@ -118,6 +153,7 @@ jsonLd:
 </main>
 
 {% for project in collections.projects %}
+{% if not project.data.externalUrl %}
 {% set projectFacts = { company: project.data.company, role: project.data.role, year: project.data.year, facts: project.data.facts } | projectFacts %}
 <template data-project-template="{{ project.fileSlug }}">
   <div class="lightbox-seed">
@@ -138,4 +174,5 @@ jsonLd:
     </div>
   </div>
 </template>
+{% endif %}
 {% endfor %}

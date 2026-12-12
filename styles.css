@@ -520,7 +520,6 @@ main.page-main--instant {
   display: block;
   color: inherit;
   text-decoration: none;
-  border-radius: 4px;
   transition: opacity 0.2s var(--ease);
 }
 
@@ -528,15 +527,110 @@ main.page-main--instant {
   opacity: 0.88;
 }
 
+/* Anchor homepage thumbnail — live phone + sky composite */
+.project-media--anchor-thumb {
+  --anchor-phone-size: 103;
+  --anchor-phone-x: 0;
+  --anchor-phone-y: 8.5;
+  --anchor-video-x: 0;
+  --anchor-video-y: 0;
+  --anchor-video-scale: 104;
+  --anchor-screen-radius: 7.6;
+  /* Taller than square so phone + sky aren’t clipped */
+  aspect-ratio: 4 / 5;
+  background: #f3f2f8;
+}
+
+.anchor-thumb__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.anchor-thumb__phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  height: calc(var(--anchor-phone-size) * 1%);
+  width: auto;
+  aspect-ratio: 2610 / 5310;
+  transform: translate(
+    calc(-50% + var(--anchor-phone-x) * 1%),
+    calc(-50% + var(--anchor-phone-y) * 1%)
+  );
+  filter: drop-shadow(0 18px 36px rgba(15, 23, 42, 0.28));
+  pointer-events: none;
+}
+
+.anchor-thumb__screen {
+  position: absolute;
+  /* Glass top is ~2.2% (sides of Dynamic Island); old 7.8% sat below the island */
+  left: 5.172%;
+  top: 2.2%;
+  right: 5.172%;
+  bottom: 0.2%;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: calc(var(--anchor-screen-radius) * 1%);
+  /* Match app chrome / video edge color */
+  background: #f3f2f8;
+}
+
+.anchor-thumb__video {
+  display: block;
+  width: calc(var(--anchor-video-scale) * 1%);
+  height: calc(var(--anchor-video-scale) * 1%);
+  max-width: none;
+  /* fill (not cover) so the taller mov isn’t cropped top/bottom */
+  object-fit: fill;
+  object-position: center center;
+  transform: translate(
+    calc(-50% + var(--anchor-video-x) * 1%),
+    calc(-50% + var(--anchor-video-y) * 1%)
+  );
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.anchor-thumb__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #fff;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.anchor-thumb__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
 .project-item.is-lightbox-source .project-media {
   visibility: hidden;
 }
 
 .project-media {
+  /* Soft squircle-like radius; avoid corner-shape (fringes on video cards). */
+  --project-radius: clamp(1.5rem, 4vw, 2.25rem);
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
-  background: #d8d6d3;
+  border-radius: var(--project-radius);
+  /* Match page bg so rounded-edge AA doesn't show a gray fringe. */
+  background: var(--bg, #fbfaf9);
   line-height: 0;
   aspect-ratio: 16 / 10;
 }
@@ -548,6 +642,7 @@ main.page-main--instant {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 0;
 }
 
 .project-media__overlay {
@@ -558,6 +653,8 @@ main.page-main--instant {
   place-items: center;
   pointer-events: none;
   padding: 16%;
+  border-radius: 0;
+  overflow: hidden;
 }
 
 .project-media__overlay:has(video) {
@@ -568,7 +665,7 @@ main.page-main--instant {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  border-radius: 10px;
+  border-radius: 0;
   box-shadow:
     0 10px 28px rgba(44, 43, 40, 0.16),
     0 0 0 1px rgba(255, 255, 255, 0.2);
@@ -576,7 +673,7 @@ main.page-main--instant {
 
 .project-media__overlay video.project-media__overlay-media {
   object-fit: cover !important;
-  border-radius: inherit;
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -588,7 +685,7 @@ main.page-main--instant {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: inherit;
+  border-radius: 0;
   pointer-events: none;
   opacity: 1;
 }
@@ -628,12 +725,14 @@ main.page-main--instant {
 }
 
 .project-placeholder {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 100%;
   overflow: hidden;
-  background: #d8d6d3;
+  border-radius: 0;
+  background: #e8e6e2;
+  z-index: 0;
 }
 
 .project-meta {
@@ -815,6 +914,8 @@ main.page-main--instant {
   z-index: 10000;
   opacity: 0;
   transition: opacity 0.25s var(--ease);
+  will-change: transform;
+  contain: layout style;
 }
 
 .cursor-bubble--visible {
@@ -833,6 +934,7 @@ main.page-main--instant {
   border: 1.5px solid rgba(0, 0, 0, 0.18);
   background: rgba(255, 255, 255, 0.35);
   transform-origin: center center;
+  will-change: transform;
   transition:
     background 0.35s var(--ease),
     border-color 0.35s var(--ease);
