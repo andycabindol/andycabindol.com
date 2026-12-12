@@ -511,10 +511,8 @@ main.page-main--instant {
   margin-bottom: 0;
 }
 
-.project-item--masonry-fill .project-media {
-  /* Height is set by masonry so both columns share a bottom edge. */
-  aspect-ratio: auto;
-}
+/* Masonry may extend the item shell for column baseline; media keeps its aspect. */
+
 
 .project-link {
   display: block;
@@ -528,7 +526,7 @@ main.page-main--instant {
 }
 
 /* Anchor homepage thumbnail — live phone + sky composite */
-.project-media--anchor-thumb {
+.project-media.project-media--anchor-thumb {
   --anchor-phone-size: 103;
   --anchor-phone-x: 0;
   --anchor-phone-y: 8.5;
@@ -536,7 +534,7 @@ main.page-main--instant {
   --anchor-video-y: 0;
   --anchor-video-scale: 104;
   --anchor-screen-radius: 7.6;
-  /* Taller than square so phone + sky aren’t clipped */
+  /* Beat later .project-media { aspect-ratio: 16/10 } */
   aspect-ratio: 4 / 5;
   background: #f3f2f8;
 }

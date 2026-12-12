@@ -736,7 +736,7 @@ function layoutPortfolioMasonry() {
 
   const maxColumnHeight = Math.max(...columnHeights);
 
-  // Grow the bottom tile in each shorter column so both columns share one baseline.
+  // Absorb leftover column height on the item shell only — never stretch thumbnails.
   columnLastIndex.forEach((itemIndex, columnIndex) => {
     if (itemIndex < 0) return;
 
@@ -744,12 +744,7 @@ function layoutPortfolioMasonry() {
     if (deficit <= 1) return;
 
     const item = items[itemIndex];
-    const media = item.querySelector('.project-media');
-    if (!media) return;
-
-    const mediaHeight = media.getBoundingClientRect().height;
-    media.style.aspectRatio = 'auto';
-    media.style.height = `${mediaHeight + deficit}px`;
+    item.style.height = `${heights[itemIndex] + deficit}px`;
     item.classList.add('project-item--masonry-fill');
   });
 
