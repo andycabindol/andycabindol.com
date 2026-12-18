@@ -84,8 +84,11 @@ module.exports = function eleventyConfig(eleventy) {
   // Prevent GitHub Pages from re-running Jekyll on the built site.
   eleventy.addPassthroughCopy('.nojekyll');
   eleventy.addPassthroughCopy('linkedin-banner.html');
+  // Prebuilt Vite site; copied verbatim, unlisted (no sitemap/nav, disallowed in robots.txt).
+  eleventy.addPassthroughCopy('mama-papa-christmas-2026');
 
   eleventy.ignores.add('index.html');
+  eleventy.ignores.add('mama-papa-christmas-2026/**');
   eleventy.ignores.add('linkedin-banner.html');
   eleventy.ignores.add('about.html');
   eleventy.ignores.add('project.html');
