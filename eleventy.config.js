@@ -86,9 +86,12 @@ module.exports = function eleventyConfig(eleventy) {
   eleventy.addPassthroughCopy('linkedin-banner.html');
   // Prebuilt Vite site; copied verbatim, unlisted (no sitemap/nav, disallowed in robots.txt).
   eleventy.addPassthroughCopy('mama-papa-christmas-2026');
+  // Prebuilt Vite site; copied verbatim. Not disallowed in robots.txt so link-preview crawlers can read its og tags.
+  eleventy.addPassthroughCopy('cabindol-christmas-2026');
 
   eleventy.ignores.add('index.html');
   eleventy.ignores.add('mama-papa-christmas-2026/**');
+  eleventy.ignores.add('cabindol-christmas-2026/**');
   eleventy.ignores.add('linkedin-banner.html');
   eleventy.ignores.add('about.html');
   eleventy.ignores.add('project.html');
