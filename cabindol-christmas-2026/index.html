@@ -40,7 +40,7 @@
       media="print"
       onload="this.media='all'"
     />
-    <script type="module" crossorigin src="/cabindol-christmas-2026/assets/index-B7AhK8Cu.js"></script>
+    <script type="module" crossorigin src="/cabindol-christmas-2026/assets/index-DHemmyi5.js"></script>
     <link rel="stylesheet" crossorigin href="/cabindol-christmas-2026/assets/index-CS0Khp9v.css">
     <link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="/cabindol-christmas-2026/assets/Andy%20graduated%20from%20NYU!.thumb-B335NBsV.jpg">
     <link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="/cabindol-christmas-2026/assets/Andy%20moved%20to%20SF!.thumb-CGLzFNoF.jpg">
@@ -132,6 +132,7 @@
           intro.addEventListener('click', function () {
             if (window.__introReady) return;
             window.__tapped = true;
+            window.__tapAt = performance.now();
             try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
             var C = window.AudioContext || window.webkitAudioContext;
             if (C) {
