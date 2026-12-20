@@ -134,6 +134,9 @@
       const dayKey = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
       const COUNTERS = [
+        ['share', 'Pressed Share'],
+        ['shareDone', 'Shared from the share sheet'],
+        ['linkCopied', 'Copied the link (no share sheet)'],
         ['photoOpen', 'Tapped a photo on the tree'],
         ['photoNext', 'Pressed › next photo'],
         ['photoPrev', 'Pressed ‹ previous photo'],
@@ -209,7 +212,7 @@
 
         const kpi = (v, l, d = '') => `<section class="card s3 kpi"><div class="v">${v}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ''}</section>`;
         $('#kpis').innerHTML = [
-          kpi(S.length, 'Visits', `${visitors.size} unique people · ${returning.size} came back`),
+          kpi(S.length, 'Visits', `${visitors.size} unique people · ${returning.size} came back · ${S.filter((s) => s.c.shareDone || s.c.linkCopied).length} shared it`),
           kpi(opened.length, 'Opened the card', `${pct(opened.length, S.length)}% of visits · ${openers.size} people`),
           kpi(photoViews, 'Photo views', `${viewers.length} visits looked at photos · ${(photoViews / Math.max(1, viewers.length)).toFixed(1)} each`),
           kpi(secs(median(opened.map((s) => s.active))), 'Typical time spent', `median, for visits that opened · ${newVisitors} new people${range ? ' in range' : ''}`),
