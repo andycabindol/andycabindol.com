@@ -40,8 +40,8 @@
       media="print"
       onload="this.media='all'"
     />
-    <script type="module" crossorigin src="/cabindol-christmas-2026/assets/index-CytZca_q.js"></script>
-    <link rel="stylesheet" crossorigin href="/cabindol-christmas-2026/assets/index-BlH7nmx_.css">
+    <script type="module" crossorigin src="/cabindol-christmas-2026/assets/index-CNLjHHPa.js"></script>
+    <link rel="stylesheet" crossorigin href="/cabindol-christmas-2026/assets/index-BYwHz27b.css">
     <link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="/cabindol-christmas-2026/assets/Andy%20graduated%20from%20NYU!.thumb-B335NBsV.jpg">
     <link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="/cabindol-christmas-2026/assets/Andy%20moved%20to%20SF!.thumb-CGLzFNoF.jpg">
     <link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="/cabindol-christmas-2026/assets/Andy&#39;s%20grad%20party!.thumb-C2FGMawq.jpg">
@@ -73,11 +73,8 @@
       <canvas id="scene" aria-label="A Christmas tree hung with family photos in a living room at night. Tap a photo to see it up close, or touch the star to turn the lights on and off."></canvas>
 
       <section id="card" aria-live="polite">
-        <p class="card-to"></p>
         <h1 class="card-title" aria-label="Warmest Christmas wishes from our home to yours"></h1>
         <p class="card-sign"></p>
-        <p class="card-msg"></p>
-        <p class="card-from"></p>
         <p id="hint" aria-hidden="true"></p>
       </section>
 
@@ -88,9 +85,6 @@
         <button data-action="replay" aria-label="Replay the falling ornaments" title="Replay">
           <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
         </button>
-        <button data-action="edit" aria-label="Personalize and share" title="Personalize &amp; share">
-          <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>
-        </button>
         <button data-action="music" aria-label="Toggle music" title="Music" aria-pressed="false">
           <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
         </button>
@@ -99,18 +93,6 @@
           <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9.5l5 5M22 9.5l-5 5"/></svg>
         </button>
       </nav>
-
-      <form id="editor" hidden autocomplete="off">
-        <h2>Personalize</h2>
-        <label>To <input name="to" maxlength="40" placeholder="Their name" /></label>
-        <label>Message <textarea name="msg" maxlength="160" rows="3"></textarea></label>
-        <label>From <input name="from" maxlength="40" placeholder="Your name" /></label>
-        <div class="editor-actions">
-          <button type="button" data-action="share">Copy link</button>
-          <button type="submit">Done</button>
-        </div>
-        <p class="editor-status" aria-live="polite"></p>
-      </form>
 
       <div id="photo-pointer" aria-hidden="true" hidden>
         <span class="pp-ring"></span>
@@ -135,7 +117,6 @@
       <div id="poster" aria-hidden="true"></div>
 
       <button id="intro" type="button" aria-label="Open the card">
-        <span class="intro-for"></span>
         <svg class="intro-tap" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z"/></svg>
         <span class="intro-cta">Tap to open</span>
         <span class="intro-note">
@@ -147,8 +128,6 @@
         // fills the prompt before the app loads, and keeps a tap made before then (starting sound inside it)
         (function () {
           var intro = document.getElementById('intro');
-          var to = (new URLSearchParams(location.search).get('to') || '').slice(0, 40);
-          if (to) intro.querySelector('.intro-for').textContent = 'For ' + to;
           if (!matchMedia('(pointer: coarse)').matches) intro.querySelector('.intro-cta').textContent = 'Click to open';
           intro.addEventListener('click', function () {
             if (window.__introReady) return;
