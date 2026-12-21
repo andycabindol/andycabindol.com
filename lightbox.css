@@ -101,7 +101,7 @@ body.lightbox-locked {
 }
 
 .site-stage,
-.ascii-field-wrap {
+.page-stickers {
   transition:
     transform calc(var(--motion-enter-scale-ms) * 1ms) var(--motion-enter-scale-ease),
     filter calc(var(--motion-enter-scale-ms) * 1ms) var(--motion-enter-scale-ease);
@@ -111,19 +111,18 @@ body.lightbox-locked {
   transform-origin: 50% var(--lightbox-stage-origin, 50vh);
 }
 
-body.lightbox-open .site-stage,
-body.lightbox-open .ascii-field-wrap {
+body.lightbox-open .site-stage {
   transform: scale(var(--motion-scale));
   /* Blur the page itself — backdrop-filter alone often won't paint until scroll. */
   filter: blur(14px);
 }
 
-body.lightbox-open .ascii-field-wrap {
-  transform-origin: 50% 50%;
+body.lightbox-open .page-stickers {
+  filter: blur(14px);
 }
 
 body.lightbox-closing .site-stage,
-body.lightbox-closing .ascii-field-wrap {
+body.lightbox-closing .page-stickers {
   transform: none;
   filter: none;
   transition:
@@ -1548,13 +1547,12 @@ body.lightbox-locked .site-header {
   .lightbox *,
   .lightbox-flyer,
   .site-stage,
-  .ascii-field-wrap {
+  .page-stickers {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
 
-  body.lightbox-open .site-stage,
-  body.lightbox-open .ascii-field-wrap {
+  body.lightbox-open .site-stage {
     transform: none;
     filter: blur(14px);
   }

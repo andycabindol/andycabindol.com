@@ -780,7 +780,7 @@ async function swapPageContent(page, targetUrl = PAGE_ROUTES[page].url) {
     window.__lenis.scrollTo(0, { immediate: true });
   }
 
-  window.__asciiRemeasure?.();
+  window.__clearPageStickers?.();
   window.__navRemeasure?.({ preserveVisualState: true });
   window.__navSyncScroll?.();
   window.bootFooterPhysics?.();

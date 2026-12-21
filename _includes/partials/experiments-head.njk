@@ -1,0 +1,26 @@
+<script>
+  /* Home h1 A/B test assignment — runs before first paint so the hidden variant never flashes.
+     ?h1=ux-motion|designing previews a variant without changing the stored assignment.
+     ?track=off / ?track=on toggles analytics for this browser (use it on your own devices). */
+  (function () {
+    var root = document.documentElement;
+    var variants = ['ux-motion', 'designing'];
+    try {
+      var params = new URLSearchParams(location.search);
+      var track = params.get('track');
+      if (track === 'off') localStorage.setItem('analytics_off', '1');
+      if (track === 'on') localStorage.removeItem('analytics_off');
+
+      var stored = localStorage.getItem('exp_home_h1');
+      if (variants.indexOf(stored) < 0) {
+        stored = variants[Math.random() < 0.5 ? 0 : 1];
+        localStorage.setItem('exp_home_h1', stored);
+      }
+      var preview = params.get('h1');
+      root.dataset.h1Variant = variants.indexOf(preview) > -1 ? preview : stored;
+      if (variants.indexOf(preview) > -1 && preview !== stored) root.dataset.h1Preview = 'true';
+    } catch (e) {
+      root.dataset.h1Variant = variants[0];
+    }
+  })();
+</script>

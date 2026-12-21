@@ -884,25 +884,56 @@ body.lightbox-open .project-nav-action__close {
   color: var(--nav-highlight-text);
 }
 
-.ascii-field-wrap {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
+/* Click-to-place stickers: page-anchored, never intercept input */
+
+.page-stickers {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  contain: strict;
+  overflow: visible;
   pointer-events: none !important;
-  touch-action: pan-y;
+  user-select: none;
+  z-index: 40;
+}
+
+.page-stickers__item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
   user-select: none;
 }
 
-.ascii-field {
+.page-stickers__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.page-stickers__img {
   display: block;
   width: 100%;
   height: 100%;
-  pointer-events: none !important;
-  touch-action: pan-y;
+  max-width: none;
+  pointer-events: none;
   user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+/* Soft contact shadow used while a sticker is "in the air"; fades out on landing. */
+.page-stickers__shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 14%;
+  bottom: -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(45, 38, 28, 0.5), rgba(45, 38, 28, 0));
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 .cursor-bubble {
@@ -1164,6 +1195,68 @@ body.lightbox-open .project-nav-action__close {
   }
 }
 
+/* Sticker letters — shared by page titles and the footer wordmark (title-stickers.js) */
+
+.title-sticker-char {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.title-sticker-char::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--hit-scale, 1));
+}
+
+.title-sticker-char.is-stickered {
+  z-index: 3;
+}
+
+.title-sticker-char__glyph {
+  flex: none;
+  display: inline-block;
+  transform-origin: 50% 70%;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.title-sticker-char__ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% 70%;
+  filter: blur(0.07em);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.title-sticker-char__sticker {
+  position: absolute;
+  left: 50%;
+  /* Cap-height centre: baseline sits 0.73em down a 0.78em letter box. */
+  top: var(--sticker-top, 0.44em);
+  width: auto;
+  max-width: none;
+  transform: translate3d(0, 0, 0) scale(0);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
 /* Shared site footer */
 
 .footer {
@@ -1216,6 +1309,15 @@ body.lightbox-open .project-nav-action__close {
   pointer-events: none;
   user-select: none;
   transform: translateY(0.06em);
+}
+
+/* Letters split by title-stickers.js; the 0.85 line-height drops the cap centre 0.035em. */
+.footer-wordmark--letters {
+  --sticker-top: 0.48em;
+}
+
+.footer-wordmark--letters .title-sticker-char {
+  pointer-events: auto;
 }
 
 .footer-wordmark__physics {

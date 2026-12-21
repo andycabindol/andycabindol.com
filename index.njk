@@ -37,18 +37,33 @@ jsonLd:
     </div>
     <div class="intro-layout">
       <div class="intro-content">
-        <h1 class="intro-title">
+        {# A/B test: the head script picks one; script.js removes the other. #}
+        <h1 class="intro-title" data-h1-variant="ux-motion">
           <span class="intro-title__word" style="--i: 0">UX</span>
           <span class="intro-title__word" style="--i: 1">Motion</span><br>
           <span class="intro-title__word" style="--i: 2">Designer</span>
         </h1>
-        <p class="intro-lede">
+        <h1 class="intro-title" data-h1-variant="designing">
+          <span class="intro-title__word" style="--i: 0" data-intro-sticker="6">Designing</span><br>
+          <span class="intro-title__word" style="--i: 1">for</span>
+          <span class="intro-title__word" style="--i: 2">the</span>
+          <span class="intro-title__word" style="--i: 3">now</span>
+        </h1>
+        <p class="intro-lede" data-h1-variant="ux-motion">
           Andy is a product and motion designer at
           <span class="intro-lede__google">
             <img class="intro-logo" src="/logos/google-g.png" alt="" width="20" height="20" data-skeleton-skip>
             Google
           </span>
           with 3+ years in fast-paced AI startups and big tech in NYC&nbsp;&amp;&nbsp;Bay Area.
+        </p>
+        <p class="intro-lede" data-h1-variant="designing">
+          Andy designs for the most sharable moments at
+          <span class="intro-lede__google">
+            <img class="intro-logo" src="/logos/google-g.png" alt="" width="20" height="20" data-skeleton-skip>
+            Google
+          </span>
+          with 3+ years in product and motion design at fast-paced AI startups
         </p>
         <div class="brand-marquee" aria-label="Brands I've worked with">
           <div class="brand-marquee__viewport">

@@ -287,14 +287,11 @@ main.page-main--instant {
 
 .intro-title {
   /* Timing knobs — tweak these on .intro-title */
-  --title-start: 0.2s;    /* when first word begins */
-  --title-stagger: 0.05s; /* delay between each word (move + blue) */
-  --title-duration: 0.9s; /* full word animation length */
-  /* Hover jitter knobs */
-  --title-hover-radius: 0.1em; /* how far words jump on hover */
-  --title-hover-rot: 3deg;     /* max tilt on hover */
-  --title-hover-step: 180ms;   /* time between hover snaps */
-  --title-hover-settle: 0.38s; /* hover-off settle duration */
+  --title-start: 0.2s;           /* when the first letter begins */
+  --title-letter-stagger: 0.035s; /* delay between each letter */
+  --title-line-stagger: 0.08s;   /* delay between each line */
+  --title-stagger: 0.05s;        /* per-word delay for the no-JS fallback */
+  --title-duration: 0.9s;        /* blue → ink colour flash length */
 
   display: inline-block;
   width: max-content;
@@ -310,69 +307,48 @@ main.page-main--instant {
   text-wrap: balance;
 }
 
+/* Home h1 A/B test — variant is set on <html> before first paint. */
+html:not([data-h1-variant="designing"]) main [data-h1-variant="designing"],
+html[data-h1-variant="designing"] main [data-h1-variant="ux-motion"] {
+  display: none;
+}
+
 .intro-title__word {
-  --dx1: -0.28em;
-  --dy1: 0em;
-  --rot1: 0deg;
-  --dx2: -0.18em;
-  --dy2: 0em;
-  --rot2: 0deg;
-  --dx3: -0.1em;
-  --dy3: 0em;
-  --rot3: 0deg;
-  --dx4: -0.05em;
-  --dy4: 0em;
-  --rot4: 0deg;
   --word-delay: calc(var(--title-start) + var(--i) * var(--title-stagger));
   display: inline-block;
   opacity: 0;
   color: var(--blue);
-  transform-origin: center center;
-  transform: translate(var(--dx1), var(--dy1)) rotate(var(--rot1));
-  animation:
-    introTitleWordFade var(--title-duration) var(--ease-smooth) forwards,
-    introTitleWordMove var(--title-duration) forwards;
-  animation-delay: var(--word-delay), var(--word-delay);
+  animation: introTitleWordFade var(--title-duration) var(--ease-smooth) forwards;
+  animation-delay: var(--word-delay);
   cursor: pointer;
   position: relative;
   z-index: 2;
 }
 
-.intro-title__word--jitter {
-  transition: none;
+/* Letters split by title-stickers.js: JS owns the reveal, CSS the colour flash. */
+.intro-title--letters {
+  position: relative;
+  z-index: 2;
 }
 
-/* After entrance/replay, kill animation fills so hover can own transform */
-.intro-title--settled .intro-title__word {
+.intro-title--letters .intro-title__word {
   opacity: 1;
   color: #3f3e3a;
-  animation: none !important;
+  animation: none;
+  z-index: auto;
 }
 
-/* Hover-off: stepped settle from current pose back to rest */
-.intro-title--settled .intro-title__word--hover-settle {
-  animation: introTitleWordMove var(--title-hover-settle) forwards !important;
+.intro-title--letters .title-sticker-char__glyph,
+.intro-title--letters .title-sticker-char__ghost {
+  animation: introTitleWordColor var(--title-duration) ease both;
+  animation-delay: calc(var(--title-start) + var(--char-delay, 0ms));
 }
 
-.intro-title--replay .intro-title__word {
-  /* Same stagger as the click move animation */
-  --word-delay: calc(var(--i) * var(--title-stagger));
-  opacity: 1 !important;
-  color: #3f3e3a;
-  animation:
-    introTitleWordColor var(--title-duration) ease forwards,
-    introTitleWordMove var(--title-duration) forwards;
-  animation-delay: var(--word-delay), var(--word-delay);
+.intro-title--replay {
+  --title-start: 0.16s;
 }
 
-/* Hovered word: jitter transform, but blue flash still uses the same stagger */
-.intro-title--replay .intro-title__word--jitter {
-  animation: introTitleWordColor var(--title-duration) ease forwards !important;
-  animation-delay: var(--word-delay) !important;
-  opacity: 1 !important;
-}
-
-/* First load: opacity reveal + color. Replay: color only. */
+/* No-JS fallback: opacity reveal + colour. */
 @keyframes introTitleWordFade {
   0% {
     opacity: 0;
@@ -401,29 +377,6 @@ main.page-main--instant {
   }
   100% {
     color: #3f3e3a;
-  }
-}
-
-@keyframes introTitleWordMove {
-  0% {
-    transform: translate(var(--dx1), var(--dy1)) rotate(var(--rot1));
-    animation-timing-function: step-end;
-  }
-  18% {
-    transform: translate(var(--dx2), var(--dy2)) rotate(var(--rot2));
-    animation-timing-function: step-end;
-  }
-  36% {
-    transform: translate(var(--dx3), var(--dy3)) rotate(var(--rot3));
-    animation-timing-function: step-end;
-  }
-  54% {
-    transform: translate(var(--dx4), var(--dy4)) rotate(var(--rot4));
-    animation-timing-function: step-end;
-  }
-  72%,
-  100% {
-    transform: translate(0, 0) rotate(0deg);
   }
 }
 
@@ -875,29 +828,6 @@ main.page-main--instant {
     opacity: 0;
     transform: translateX(-50%) translateY(0.7rem) scale(0.94);
   }
-}
-
-/* ASCII glitch field */
-
-.ascii-field-wrap {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none !important;
-  touch-action: pan-y;
-  user-select: none;
-  z-index: 0;
-  contain: strict;
-}
-
-.ascii-field {
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none !important;
-  touch-action: pan-y;
-  user-select: none;
 }
 
 /* Cursor follower */

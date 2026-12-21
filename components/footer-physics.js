@@ -11,6 +11,10 @@
   const SCROLL_MAX_BOOST = 4.2;
   const CLICK_RADIUS = 260;
   const CLICK_IMPULSE = 22;
+  // Letter bodies overlap by this much (em) per side so the word gap stays closed.
+  const LETTER_PAD_EM = 0.12;
+  // Upward kick (px/step per unit of pop growth) for balls resting on a letter that turns into a sticker.
+  const POP_KICK = 16;
 
   function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +57,10 @@
     let balls = [];
     let ballEls = [];
     let walls = [];
-    let textBody = null;
+    let textBodies = [];
+    let letters = [];
+    let pendingSlots = null;
+    let lettersMoving = false;
     let pointerInside = false;
     let pointerX = 0;
     let pointerY = 0;
@@ -70,7 +77,8 @@
       balls = [];
       ballEls = [];
       walls = [];
-      textBody = null;
+      textBodies = [];
+      letters = [];
       cursorBall = null;
       layer.replaceChildren();
     }
@@ -221,14 +229,6 @@
         Bodies.rectangle(w / 2, -thickness / 2, w + thickness * 2, thickness, { isStatic: true, label: 'ceiling' }),
       ];
 
-      textBody = Bodies.rectangle(text.x, text.y, text.w, text.h, {
-        isStatic: true,
-        chamfer: { radius: Math.min(14, text.h / 2.5) },
-        friction: 0.25,
-        restitution: 0.3,
-        label: 'wordmark',
-      });
-
       cursorBall = Bodies.circle(w / 2, h / 2, CURSOR_RADIUS, {
         inertia: Infinity,
         friction: 0.05,
@@ -240,7 +240,94 @@
       });
 
       balls = spawnBalls({ w, h, text });
-      World.add(world, [...walls, textBody, cursorBall, ...balls]);
+      World.add(world, [...walls, cursorBall, ...balls]);
+      buildLetters(text);
+    }
+
+    // One static body per letter (title-stickers.js splits the wordmark) so
+    // displaced letters and popping stickers shove the balls. Falls back to a
+    // single slab while the wordmark is still plain text.
+    function buildLetters(text = measure().text) {
+      if (textBodies.length) World.remove(world, textBodies);
+      textBodies = [];
+      letters = [];
+
+      const chars = [...wordmark.querySelectorAll('.title-sticker-char')];
+      if (!chars.length) {
+        textBodies = [Bodies.rectangle(text.x, text.y, text.w, text.h, {
+          isStatic: true,
+          chamfer: { radius: Math.min(14, text.h / 2.5) },
+          friction: 0.25,
+          restitution: 0.3,
+          label: 'wordmark',
+        })];
+        World.add(world, textBodies);
+        return;
+      }
+
+      const stageRect = stage.getBoundingClientRect();
+      const pad = LETTER_PAD_EM * (parseFloat(getComputedStyle(wordmark).fontSize) || 100);
+      const slots = window.__footerLetterSlots;
+      const known = slots?.length === chars.length ? slots : null;
+
+      chars.forEach((el, i) => {
+        const rect = el.getBoundingClientRect();
+        const tx = known ? known[i].tx : 0;
+        const baseX = rect.left - stageRect.left + rect.width / 2 - tx;
+        const w = Math.max(4, rect.width + pad * 2);
+        const body = Bodies.rectangle(baseX + tx, text.y, w, text.h, {
+          isStatic: true,
+          friction: 0.25,
+          restitution: 0.3,
+          label: 'wordmark',
+        });
+        letters.push({ body, baseX, w, pad, p: known ? known[i].p : 0 });
+        textBodies.push(body);
+      });
+      World.add(world, textBodies);
+      if (known) pendingSlots = known;
+    }
+
+    function applyLetterSlots(slots) {
+      let popped = false;
+      for (let i = 0; i < letters.length; i += 1) {
+        const letter = letters[i];
+        const slot = slots[i];
+        const { body } = letter;
+
+        // updateVelocity: the body's motion is transferred to balls it hits
+        Body.setPosition(body, { x: letter.baseX + slot.tx, y: body.position.y }, true);
+
+        const targetW = Math.max(4, slot.w + letter.pad * 2);
+        if (Math.abs(targetW - letter.w) > 0.25) {
+          Body.scale(body, targetW / letter.w, 1);
+          letter.w = targetW;
+        }
+
+        const dp = slot.p - letter.p;
+        letter.p = slot.p;
+        if (dp > 0.002) {
+          popped = true;
+          const top = body.bounds.min.y;
+          for (const ball of balls) {
+            const r = ball.circleRadius;
+            const { x, y } = ball.position;
+            if (x < body.bounds.min.x - r || x > body.bounds.max.x + r) continue;
+            if (y > top + r * 0.5 || y < top - r * 3) continue;
+            Body.setVelocity(ball, {
+              x: ball.velocity.x + (x - body.position.x) * 0.02 * dp * POP_KICK,
+              y: ball.velocity.y - dp * POP_KICK,
+            });
+          }
+        }
+      }
+      return popped;
+    }
+
+    function wakeBalls() {
+      for (const ball of balls) {
+        if (ball.isSleeping) Body.set(ball, { isSleeping: false });
+      }
     }
 
     function draw() {
@@ -259,6 +346,17 @@
 
     Events.on(engine, 'beforeUpdate', () => {
       if (!cursorBall) return;
+
+      if (pendingSlots && letters.length === pendingSlots.length) {
+        applyLetterSlots(pendingSlots);
+        pendingSlots = null;
+        lettersMoving = true;
+        wakeBalls();
+      } else if (lettersMoving) {
+        // Same position with updateVelocity zeroes the carried velocity once motion stops.
+        letters.forEach(({ body }) => Body.setPosition(body, body.position, true));
+        lettersMoving = false;
+      }
 
       const scrollY = getScrollY();
       const scrollDy = scrollY - lastScrollY;
@@ -410,6 +508,14 @@
     window.addEventListener('resize', onResize);
 
     window.__footerPhysics = {
+      setLetterSlots(slots) {
+        if (!slots) return;
+        if (slots.length !== letters.length && balls.length) {
+          buildLetters();
+          return;
+        }
+        pendingSlots = slots;
+      },
       destroy() {
         destroyed = true;
         cancelAnimationFrame(rafDraw);
