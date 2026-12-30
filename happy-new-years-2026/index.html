@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070914" />
+    <title>Happy New Year from the Cabindols! — Andy Cabindol</title>
+    <meta name="description" content="Tap to open" />
+    <link rel="canonical" href="https://andycabindol.com/happy-new-years-2026/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Happy New Year from the Cabindols!" />
+    <meta property="og:description" content="Tap to open" />
+    <meta property="og:url" content="https://andycabindol.com/happy-new-years-2026/" />
+    <meta property="og:image" content="https://andycabindol.com/happy-new-years-2026/og.jpg?v=5" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chicago skyline at night with fireworks, and a Tap to open button" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Happy New Year from the Cabindols!" />
+    <meta name="twitter:description" content="Tap to open" />
+    <meta name="twitter:image" content="https://andycabindol.com/happy-new-years-2026/og.jpg?v=5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="burst" aria-hidden="true"></canvas>
+
+    <main class="stage" id="stage">
+      <div class="copy">
+        <p class="sound-note">
+          Sound on
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </p>
+        <h1>Happy New Year<br /><span>from the Cabindols!</span></h1>
+        <p>
+          Ending 2026 with a full heart. Thank you to those whom we shared adventures,
+          milestones, and little moments of joy with. Wishing everyone a beautiful 2027!
+        </p>
+        <button class="hint" id="hint" type="button">Drag anywhere to reveal memories of 2026</button>
+      </div>
+    </main>
+
+    <div class="memories" id="memories"></div>
+    <div class="viewer" id="viewer" hidden>
+      <button class="viewer-close" id="viewer-close" type="button" aria-label="Close fullscreen photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img id="viewer-image" alt="" />
+    </div>
+    <audio id="bg-music" src="dynamite.mp3" preload="metadata" playsinline></audio>
+    <div class="sr-only" id="announce" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

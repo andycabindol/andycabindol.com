@@ -88,10 +88,13 @@ module.exports = function eleventyConfig(eleventy) {
   eleventy.addPassthroughCopy('mama-papa-christmas-2026');
   // Prebuilt Vite site; copied verbatim. Not disallowed in robots.txt so link-preview crawlers can read its og tags.
   eleventy.addPassthroughCopy('cabindol-christmas-2026');
+  // Standalone New Year's experience; copied verbatim so the photo set stays intact.
+  eleventy.addPassthroughCopy('happy-new-years-2026');
 
   eleventy.ignores.add('index.html');
   eleventy.ignores.add('mama-papa-christmas-2026/**');
   eleventy.ignores.add('cabindol-christmas-2026/**');
+  eleventy.ignores.add('happy-new-years-2026/**');
   eleventy.ignores.add('linkedin-banner.html');
   eleventy.ignores.add('about.html');
   eleventy.ignores.add('project.html');
